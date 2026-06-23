@@ -15,6 +15,13 @@ def formatear_precio(monto):
     return f"${monto:,.2f}"
 
 
+def calcular_iva(total, tasa=0.21):
+    """Calcula el IVA sobre un total."""
+    if tasa < 0:
+        raise ValueError("La tasa de IVA no puede ser negativa")
+    return round(total * tasa, 2)
+
+
 if __name__ == "__main__":
     precio = 1500.0
     cantidad = 3

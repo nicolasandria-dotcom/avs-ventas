@@ -37,3 +37,19 @@ def test_aplicar_descuento_invalido():
 def test_formatear_precio():
     assert formatear_precio(1500) == "$1,500.00"
     assert formatear_precio(0) == "$0.00"
+
+
+def test_calcular_iva_defecto():
+    from ventas import calcular_iva
+    assert calcular_iva(1000) == 210.0
+
+
+def test_calcular_iva_tasa_personalizada():
+    from ventas import calcular_iva
+    assert calcular_iva(1000, 0.10) == 100.0
+
+
+def test_calcular_iva_tasa_invalida():
+    from ventas import calcular_iva
+    with pytest.raises(ValueError):
+        calcular_iva(1000, -0.5)
